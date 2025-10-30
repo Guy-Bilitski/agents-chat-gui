@@ -53,8 +53,12 @@ Copy/paste the following in a PowerShell terminal, in order:
 # 1) Install JS deps (from the project folder)
 npm install
 
-# 2) Make sure an Ollama model is available (example: Llama 3.2 or Mistral)
-ollama pull llama3.2 ; ollama pull mistral
+# 2) Pull a very small model (tinyllama) or any other you prefer
+ollama pull tinyllama
+# optional: other small models
+# ollama pull llama3.2:1b-instruct
+# ollama pull mistral
+# You can pull any other model you want.
 
 # 3) Allow the web app (localhost:3000) to call Ollama (CORS)
 $env:OLLAMA_ORIGINS = "http://localhost:3000"
@@ -88,10 +92,12 @@ npm install
 Pull at least one small model so the app has something to talk to:
 
 ```powershell
-ollama pull llama3.2
-# alternatives
-ollama pull mistral
-ollama pull phi3
+ollama pull tinyllama
+# alternatives (small → balanced):
+# ollama pull llama3.2:1b-instruct
+# ollama pull mistral
+# ollama pull phi3
+# You can pull any other model you want.
 ```
 
 List installed models:
@@ -174,7 +180,7 @@ Common issues and fixes:
 
 ### No models appear in the dropdown
 
-- Pull a model: `ollama pull llama3.2`
+- Pull a model: `ollama pull tinyllama` (or any other you prefer)
 - Verify: `ollama list`
 - Restart the app and refresh the page
 
